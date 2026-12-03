@@ -176,6 +176,7 @@ order: 4
   box-shadow: 0 3px 16px rgba(0,0,0,0.08);
 }
 .osc-item.merged   { --osc-accent: var(--prompt-tip-icon-color, #03b303); }
+.osc-item.contrib  { --osc-accent: var(--prompt-warning-icon-color, #ef9c03); }
 .osc-item.review   { --osc-accent: var(--prompt-info-icon-color, #0070cb); }
 .osc-item.declined { --osc-accent: var(--prompt-danger-icon-color, #cd0202); }
 .osc-item.closed   { --osc-accent: rgba(128,128,128,0.5); }
@@ -198,6 +199,7 @@ order: 4
   padding: 3px 10px; border-radius: 20px; white-space: nowrap;
 }
 .osc-pill.merged   { color: var(--prompt-tip-icon-color, #03b303);   background: var(--prompt-tip-bg, rgba(3,179,3,0.12)); }
+.osc-pill.contrib  { color: var(--prompt-warning-icon-color, #ef9c03); background: var(--prompt-warning-bg, rgba(239,156,3,0.12)); }
 .osc-pill.review   { color: var(--prompt-info-icon-color, #0070cb);  background: var(--prompt-info-bg, rgba(0,112,203,0.12)); }
 .osc-pill.declined { color: var(--prompt-danger-icon-color, #cd0202); background: var(--prompt-danger-bg, rgba(205,2,2,0.1)); }
 .osc-pill.closed   { color: var(--text-muted, #777); background: rgba(128,128,128,0.16); }
@@ -551,18 +553,34 @@ model the whole system, and look for the signal in the noise.
 ## 🌐 Open Source
 
 <p class="osc-intro">
-自建项目之外，我也向上游开源项目提交 PR / Issue —— 共 <b>11</b> 项，其中 <b>5</b> 项已被合并，<b>2</b> 项仍在评审中。
+自建项目之外，我也向上游开源项目提交 PR / Issue —— 共 <b>15</b> 项，其中 <b>6</b> 项已被合并，<b>1</b> 项代码已进主线但 PR 未标记合并，<b>4</b> 项仍在评审中。
 </p>
 
 <div class="osc-summary" markdown="0">
-  <span class="osc-pill merged">5 Merged</span>
-  <span class="osc-pill review">2 Open</span>
+  <span class="osc-pill merged">6 Merged</span>
+  <span class="osc-pill contrib">1 Contributor</span>
+  <span class="osc-pill review">4 Open</span>
   <span class="osc-pill closed">4 Closed</span>
 </div>
 
 <div class="osc-list" markdown="0">
 
   <div class="osc-group-title">✅ Merged · 已合并</div>
+
+  <div class="osc-item merged">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/Lee-xeo/Claude-Cage" target="_blank" rel="noopener">Lee-xeo/Claude-Cage</a>
+      <span class="osc-stars">★ 10.1k</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#1316</span>
+      <span class="osc-pill merged">Merged</span>
+    </div>
+    <a class="osc-title" href="https://github.com/Lee-xeo/Claude-Cage/pull/1316" target="_blank" rel="noopener">fix(host): 修正 WSL2 内核识别并补充嵌套虚拟化指引</a>
+    <div class="osc-note">原逻辑只把 release 里带 <code>WSL2</code> 的内核认作 WSL2，<code>4.19.x-microsoft-standard</code> 这类早期/自定义内核会被误判成 WSL1，于是在 <code>/dev/kvm</code> 缺失时错误地提示「请升级到 WSL2」。改为先匹配 <code>wsl2</code> / <code>microsoft-standard</code>，再退回 <code>microsoft</code> 判 WSL1。</div>
+    <div class="osc-meta">
+      <span><span class="osc-add">+44</span> <span class="osc-del">−6</span> · 2 files</span>
+      <span>2026.12.02 merged</span>
+    </div></div>
 
   <div class="osc-item merged">
     <div class="osc-head">
@@ -641,7 +659,57 @@ model the whole system, and look for the signal in the noise.
     </div>
   </div>
 
+  <div class="osc-group-title">🌱 Contributor · 代码已进主线</div>
+
+  <div class="osc-item contrib">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/Cyletix/CyIME" target="_blank" rel="noopener">Cyletix/CyIME</a>
+      <span class="osc-stars">★ 2.5k</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#624</span>
+      <span class="osc-pill contrib">Contributor</span>
+    </div>
+    <a class="osc-title" href="https://github.com/Cyletix/CyIME/pull/624" target="_blank" rel="noopener">fix(方案): schema_list 里有注释或空行时停用方案不生效</a>
+    <div class="osc-note">停用方案时只删除紧跟 <code>schema_list:</code> 的连续 <code>- </code> 行，一旦中间夹了注释或空行就停下，注释后面的旧条目留在文件里，重新读取后方案仍然启用。改为整块重写并保留注释。PR 本身没打上 Merged 标记，但提交 <code>be120ae</code> 已在 <code>main</code> 上。</div>
+    <div class="osc-meta">
+      <span>be120ae · Kotlin</span>
+      <span>2026.11.25 → 2026.12.02</span>
+    </div>
+  </div>
+
   <div class="osc-group-title">⏳ Open · 评审中</div>
+
+  <div class="osc-item review">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/Cannan-1/Open-Inquiry-Kit" target="_blank" rel="noopener">Cannan-1/Open-Inquiry-Kit</a>
+      <span class="osc-stars">★ 2</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#2</span>
+      <span class="osc-pill review">Open</span>
+    </div>
+    <a class="osc-title" href="https://github.com/Cannan-1/Open-Inquiry-Kit/pull/2" target="_blank" rel="noopener">Restore missing pre-reader snapshot evidence files</a>
+    <div class="osc-note">冷读阶段的 <code>SHA256SUMS</code> 清单还在，但打包后的仓库里只剩五份报告，在任何位置校验都对不上（父目录 6 处哈希不符，清单目录缺 10 个文件）。补齐缺失的十份证据文件——其中一份是从对象库里取回的、清单记录的那个历史版本。</div>
+    <div class="osc-meta">
+      <span><span class="osc-add">+209</span> · 11 files</span>
+      <span>2026.12.01 opened</span>
+    </div>
+  </div>
+
+  <div class="osc-item review">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/Cannan-1/Open-Inquiry-Kit" target="_blank" rel="noopener">Cannan-1/Open-Inquiry-Kit</a>
+      <span class="osc-stars">★ 2</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#1</span>
+      <span class="osc-pill review">Open</span>
+    </div>
+    <a class="osc-title" href="https://github.com/Cannan-1/Open-Inquiry-Kit/pull/1" target="_blank" rel="noopener">Harden journal CLI edge cases and enforce LF checkouts</a>
+    <div class="osc-note">在 Windows（Git for Windows + WSL）上安装这套研究工具时逐条复现出来的问题：默认 <code>autocrlf</code> 会把 139 个文本文件转成 CRLF，使哈希清单与归档证据校验全挂；另外 <code>journal.py</code> 对非对象草稿、非有限 <code>--max-inline-mb</code>、缺失日志目录都会抛裸异常。一并修掉并补了回归测试。</div>
+    <div class="osc-meta">
+      <span><span class="osc-add">+120</span> <span class="osc-del">−11</span> · 5 files</span>
+      <span>2026.12.01 opened</span>
+    </div>
+  </div>
 
   <div class="osc-item review">
     <div class="osc-head">
