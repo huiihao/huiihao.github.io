@@ -157,10 +157,44 @@ order: 4
 }
 .osc-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
 .osc-summary .osc-pill { margin-left: 0; }
-.osc-group-title {
+/* 分组标题兼折叠开关：<details>/<summary>，不依赖 JS */
+.osc-group { margin: 12px 0 0; border: 0; }
+.osc-group > summary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  list-style: none; cursor: pointer;
+  user-select: none;
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
   text-transform: uppercase; color: var(--text-muted, #888);
-  margin: 16px 0 8px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  transition: background 0.2s ease;
+}
+.osc-group > summary::-webkit-details-marker { display: none; }
+.osc-group > summary::marker { content: none; }
+.osc-group > summary:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.osc-group > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.osc-group > summary::after {
+  content: '';
+  flex: 0 0 auto; margin-left: auto;
+  width: 7px; height: 7px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.25s ease;
+}
+.osc-group[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.osc-count {
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0;
+  padding: 1px 7px; border-radius: 20px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.osc-group[open] > .osc-item:first-of-type { margin-top: 9px; }
+.osc-group[open] > .osc-item { animation: osc-reveal 0.22s ease both; }
+/* 只动 opacity：.osc-item:hover 自己要用 transform，别互相覆盖 */
+@keyframes osc-reveal {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 .osc-item {
   padding: 11px 14px 10px;
@@ -565,7 +599,11 @@ model the whole system, and look for the signal in the noise.
 
 <div class="osc-list" markdown="0">
 
-  <div class="osc-group-title">✅ Merged · 已合并</div>
+  <details class="osc-group" open>
+    <summary>
+      <span class="osc-group-name">✅ Merged · 已合并</span>
+      <span class="osc-count">6</span>
+    </summary>
 
   <div class="osc-item merged">
     <div class="osc-head">
@@ -659,7 +697,13 @@ model the whole system, and look for the signal in the noise.
     </div>
   </div>
 
-  <div class="osc-group-title">🌱 Contributor · 代码已进主线</div>
+  </details>
+
+  <details class="osc-group">
+    <summary>
+      <span class="osc-group-name">🌱 Contributor · 代码已进主线</span>
+      <span class="osc-count">1</span>
+    </summary>
 
   <div class="osc-item contrib">
     <div class="osc-head">
@@ -677,7 +721,13 @@ model the whole system, and look for the signal in the noise.
     </div>
   </div>
 
-  <div class="osc-group-title">⏳ Open · 评审中</div>
+  </details>
+
+  <details class="osc-group">
+    <summary>
+      <span class="osc-group-name">⏳ Open · 评审中</span>
+      <span class="osc-count">4</span>
+    </summary>
 
   <div class="osc-item review">
     <div class="osc-head">
@@ -741,7 +791,13 @@ model the whole system, and look for the signal in the noise.
     </div>
   </div>
 
-  <div class="osc-group-title">💬 Closed · 已关闭</div>
+  </details>
+
+  <details class="osc-group">
+    <summary>
+      <span class="osc-group-name">💬 Closed · 已关闭</span>
+      <span class="osc-count">4</span>
+    </summary>
 
   <div class="osc-item closed">
     <div class="osc-head">
@@ -802,6 +858,8 @@ model the whole system, and look for the signal in the noise.
       <span>2022.01.17 closed</span>
     </div>
   </div>
+
+  </details>
 
 </div>
 
