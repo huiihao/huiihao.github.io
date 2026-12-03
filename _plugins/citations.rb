@@ -29,8 +29,8 @@ module Citations
     count = rec['count'].to_i
     source = meta['source'] || 'OpenAlex'
     day = meta['updated_at'].to_s[0, 10]
-    tip = "#{source}#{day.empty? ? '' : " · 更新于 #{day}"}"
-    %(<span class="abt-cites" title="#{tip}">被引 #{count}</span>)
+    tip = "#{source}#{day.empty? ? '' : " · updated #{day}"}"
+    %(<span class="abt-cites" title="#{tip}">Cited by <b>#{count}</b></span>)
   end
 
   # 只认 Publications 里那种 <span class="abt-doi"><a href="https://doi.org/…">DOI</a></span>。

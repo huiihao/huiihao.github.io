@@ -66,26 +66,45 @@ order: 4
   font-weight: 700; font-size: 0.78rem; letter-spacing: 0.3px;
   display: inline-block; margin: 0 2px;
 }
+/* DOI + 引用数合成一枚玻璃胶囊：白边 + 极淡的底 + 一道内高光。
+   引用数由 _plugins/citations.rb 在构建时插到 DOI 链接后面。 */
 .abt-doi {
-  font-size: 0.72rem; color: var(--text-muted, #999); margin-left: 2px;
+  display: inline-flex;
+  align-items: baseline;
+  margin-left: 4px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--chip-border, rgb(255 255 255 / 88%));
+  background: var(--chip-bg, rgb(255 255 255 / 55%));
+  box-shadow:
+    var(--chip-shadow, 0 1px 3px rgb(0 0 0 / 8%)),
+    inset 0 1px 0 var(--chip-border, rgb(255 255 255 / 88%));
+  font-size: 0.72rem;
+  line-height: 1.6;
+  vertical-align: 1px;
 }
-.abt-doi a { color: var(--text-muted, #999); }
-.abt-doi a:hover { color: var(--link-color, #2a7ae2); }
+/* 主题有一条 `.content a:not(.img-link)`（0,2,1）给正文链接加 border-bottom
+   下划线并 display:block，放进胶囊会多出一条线、还会把胶囊撑高。
+   选择器要写到同样具体度才压得住。 */
+.abt-pubs .abt-doi a {
+  display: inline;
+  border-bottom: 0;
+  color: var(--text-muted, #999);
+  text-decoration: none;
+}
+.abt-pubs .abt-doi a:hover { color: var(--link-color, #2a7ae2); text-decoration: underline; }
 
-/* 引用数标签：由 _plugins/citations.rb 在构建时插到 DOI 链接后面 */
 .abt-cites {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 7px;
-  border-radius: 20px;
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid var(--chip-divider, rgb(0 0 0 / 12%));
   font-size: 0.68rem;
-  line-height: 1.55;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--text-muted, #777);
-  background: color-mix(in srgb, currentColor 11%, transparent);
-  vertical-align: 1px;
 }
+/* 数字比标签重一档，视线先落到数上 */
+.abt-cites b { margin-left: 2px; font-weight: 700; color: var(--text-color, #333); }
 .abt-cites-total {
   margin: -4px 0 10px;
   font-size: 0.76rem;
@@ -345,7 +364,7 @@ model the whole system, and look for the signal in the noise.
 {% assign cites = site.data.citations %}
 {% if cites.total %}
 <p class="abt-cites-total">
-  共被引 <b>{{ cites.total }}</b> 次 · 数据来自
+  共 <b>{{ cites.total }}</b> 次引用 · 数据来自
   <a href="{{ cites.source_url }}" target="_blank" rel="noopener">{{ cites.source }}</a>，每次构建刷新
 </p>
 {% endif %}
