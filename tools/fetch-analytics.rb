@@ -134,7 +134,39 @@ def main
 rescue StandardError => e
   # 构建不能因为统计挂掉。保留原文件，只报警。
   warn "统计拉取失败：#{e.class}: #{e.message}"
+  diagnose
   warn '保留 _data/analytics.json 原有内容。'
+end
+
+# 失败时多问两句：token 还认不认、这个账号下到底有哪些站点。
+# 只打印状态码和站点代码，不打印 token、邮箱这些。
+def diagnose
+  me = probe('/me')
+  warn "  /api/v0/me -> HTTP #{me[:code]}"
+  case me[:code]
+  when 200
+    sites = Array(me[:body].dig('sites')).map { |s| s['code'] }.compact
+    warn "  token 有效，可用站点：#{sites.empty? ? '(无)' : sites.join(', ')}"
+    if sites.any? && !sites.include?(ENV['GOATCOUNTER_ID'] || config.dig('analytics', 'goatcounter', 'id'))
+      warn '  ↑ 配置里的站点 id 不在这个列表里'
+    end
+  when 401
+    warn '  token 无效或已撤销，去 GoatCounter → Settings → API 重新建一个'
+  end
+end
+
+def probe(path)
+  uri = URI("#{api_base}#{path}")
+  req = Net::HTTP::Get.new(uri)
+  req['Authorization'] = "Bearer #{TOKEN}"
+  req['Content-Type'] = 'application/json'
+  res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https',
+                        open_timeout: 15, read_timeout: 30) { |http| http.request(req) }
+  body = res.code.to_i == 200 ? (JSON.parse(res.body) rescue {}) : {}
+  { code: res.code.to_i, body: body }
+rescue StandardError => e
+  warn "  探测 #{path} 失败：#{e.class}: #{e.message}"
+  { code: 0, body: {} }
 end
 
 main if $PROGRAM_NAME == __FILE__
