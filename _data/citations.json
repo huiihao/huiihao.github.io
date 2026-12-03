@@ -1,0 +1,58 @@
+{
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org",
+  "updated_at": "2026-12-03T08:23:31Z",
+  "total": 148,
+  "papers": {
+    "10.1088/0256-307x/42/12/120707": {
+      "count": 0,
+      "year": 2025,
+      "title": "Double Helix of Atomic Displacements in Ferroelectric PbTiO 3"
+    },
+    "10.1038/s41467-025-62701-1": {
+      "count": 31,
+      "year": 2025,
+      "title": "Fluctuating local polarization: a generic fingerprint for enhanced piezoelectricity in Pb-based and Pb-free perovskite ferroelectrics"
+    },
+    "10.1103/physrevx.15.011063": {
+      "count": 16,
+      "year": 2025,
+      "title": "Domain-Wall Enhanced Pyroelectricity"
+    },
+    "10.1038/s41467-025-57057-5": {
+      "count": 4,
+      "year": 2025,
+      "title": "Current induced electromechanical strain in thin antipolar Ag2Se semiconductor"
+    },
+    "10.1103/physrevlett.133.046802": {
+      "count": 46,
+      "year": 2024,
+      "title": "Giant Piezoelectric Effects of Topological Structures in Stretched Ferroelectric Membranes"
+    },
+    "10.1021/acsaem.3c02233": {
+      "count": 1,
+      "year": 2023,
+      "title": "Enhancing Thermoelectric Performance in Cubic CuCdInSe3 Compounds via Pressure-Induced Twin Boundary Engineering"
+    },
+    "10.1016/j.mtphys.2023.101211": {
+      "count": 5,
+      "year": 2023,
+      "title": "Entropy-driven structural transition from Tetragonal to Cubic phase: High Thermoelectric Performance of CuCdInSe3 compound"
+    },
+    "10.1039/d3nh00026e": {
+      "count": 5,
+      "year": 2023,
+      "title": "Depolarization induced III–V triatomic layers with tristable polarization states"
+    },
+    "10.1103/physrevb.106.144106": {
+      "count": 36,
+      "year": 2022,
+      "title": "Origin of ferroelectricity in magnesium-doped zinc oxide"
+    },
+    "10.1016/j.mtnano.2022.100275": {
+      "count": 4,
+      "year": 2022,
+      "title": "Morphotropic phase boundary in pure perovskite lead titanate at room temperature"
+    }
+  }
+}

@@ -72,6 +72,27 @@ order: 4
 .abt-doi a { color: var(--text-muted, #999); }
 .abt-doi a:hover { color: var(--link-color, #2a7ae2); }
 
+/* 引用数标签：由 _plugins/citations.rb 在构建时插到 DOI 链接后面 */
+.abt-cites {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-muted, #777);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  vertical-align: 1px;
+}
+.abt-cites-total {
+  margin: -4px 0 10px;
+  font-size: 0.76rem;
+  color: var(--text-muted, #888);
+}
+.abt-cites-total b { color: var(--text-color, #333); }
+
 /* ── skills ── */
 .abt-skills {
   display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px;
@@ -320,6 +341,14 @@ model the whole system, and look for the signal in the noise.
 </div>
 
 ## 📄 Publications
+
+{% assign cites = site.data.citations %}
+{% if cites.total %}
+<p class="abt-cites-total">
+  共被引 <b>{{ cites.total }}</b> 次 · 数据来自
+  <a href="{{ cites.source_url }}" target="_blank" rel="noopener">{{ cites.source }}</a>，每次构建刷新
+</p>
+{% endif %}
 
 <ul class="abt-pubs">
   <li class="highlight">
