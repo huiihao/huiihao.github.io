@@ -38,13 +38,6 @@
   var mapHost = document.getElementById('stats-map');
   var mapSrc = (mapHost && mapHost.dataset.src) || '/assets/data/world.json';
 
-  fetch(mapSrc)
-    .then(function (r) { return r.json(); })
-    .catch(function () { return null; })
-    .then(function (world) {
-      renderBars(countries, world);
-      renderMap(world, countries);
-    });
 
   // ------------------------------------------------------------ 曲线
   function renderChart(rows) {
@@ -123,7 +116,8 @@
     host.innerHTML = top.map(function (c) {
       var pct = (c.v / sum) * 100;
       var w = Math.max(2, (c.v / max) * 100);
-      var name = NAME_FALLBACK[c.c] || (world && world.countries[c.c] && world.countries[c.c].n) || c.n;
+      var names = (world && world.countries) || {};
+      var name = NAME_FALLBACK[c.c] || (names[c.c] && names[c.c].n) || c.n;
       var cc = FLAG_OVERRIDE[c.c] || c.c;
       return '<li class="stats-bar">' +
         '<span class="stats-bar-name">' + flag(cc) + ' ' + esc(name) + '</span>' +
@@ -156,7 +150,7 @@
       return 1;
     };
 
-    if (!world) { host.innerHTML = '<p class="stats-none">地图数据加载失败</p>'; return; }
+    if (!world || !world.countries) { host.innerHTML = '<p class="stats-none">地图数据加载失败</p>'; return; }
     (function () {
         var svg = ['<svg viewBox="0 0 ' + world.w + ' ' + world.h + '" class="stats-svg stats-world">'];
         Object.keys(world.countries).forEach(function (code) {
@@ -202,4 +196,20 @@
       base + code.toUpperCase().charCodeAt(1) - 65
     );
   }
+
+  // ------------------------------------------------------------ 启动
+  // 放在最后：上面那些 NAME_FALLBACK / FLAG_OVERRIDE 是 var，得等赋值完
+  // 再调用 renderBars，否则取到的是 undefined。
+  //
+  // 条形图不依赖 world.json（国名先用 GoatCounter 给的英文顶上），先画出来；
+  // 地图数据到了再换成中文。否则一个 76 KB 的请求慢上两秒，整块就是空白。
+  renderBars(countries, null);
+
+  fetch(mapSrc)
+    .then(function (r) { return r.json(); })
+    .catch(function () { return null; })
+    .then(function (world) {
+      if (world && world.countries) renderBars(countries, world);
+      renderMap(world, countries);
+    });
 })();

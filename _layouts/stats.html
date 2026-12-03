@@ -40,9 +40,9 @@ layout: page
         role="img"
         aria-label="访客来源的世界地图"
         data-src="{{ '/assets/data/world.json' | relative_url }}"
-      ></div>
+      ><p class="stats-none stats-loading">地图载入中…</p></div>
 
-      <ul id="stats-bars" class="stats-bars"></ul>
+      <ul id="stats-bars" class="stats-bars"><li class="stats-none stats-loading">载入中…</li></ul>
     </section>
 
     <script type="application/json" id="stats-data">{{ stats | jsonify }}</script>

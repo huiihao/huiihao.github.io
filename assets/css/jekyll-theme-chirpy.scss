@@ -217,8 +217,16 @@ html {
         color: var(--text-muted-color);
     }
 
+    /* 统计内容原来直接压在黑洞的吸积盘上：亮盘扫过来的时候，地图和曲线
+       几乎看不清。套一层和卡片同一套的毛玻璃，读数才稳。 */
     .stats-block {
-        margin-bottom: 2.6rem;
+        margin-bottom: 1.6rem;
+        padding: 1.2rem 1.4rem 1rem;
+        border-radius: 0.8rem;
+        border: 1px solid var(--chrome-border);
+        background-color: var(--glass-strong-bg);
+        -webkit-backdrop-filter: blur(12px) saturate(150%);
+        backdrop-filter: blur(12px) saturate(150%);
     }
 
     .stats-heading {
@@ -386,6 +394,22 @@ html {
     .stats-none {
         color: var(--text-muted-color);
         font-size: 0.9rem;
+    }
+
+    /* 占位文案：地图数据还在路上时，让它看起来是在「加载」而不是「空的」 */
+    .stats-loading {
+        animation: stats-pulse 1.4s ease-in-out infinite;
+    }
+}
+
+@keyframes stats-pulse {
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.85;
     }
 }
 

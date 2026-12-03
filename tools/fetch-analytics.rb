@@ -43,25 +43,41 @@ end
 
 TOKEN = ENV['GOATCOUNTER_API_TOKEN'].to_s
 
+# 会重试：GoatCounter 偶尔会抽风回一个 404 {"error":"not found"}，
+# 隔一分钟再打就正常了（2026-12-03 就这么挂过一次）。与其让整页退回
+# 「还没有接入数据」，不如多敲两次门。
+RETRIES = 3
+
 def get(path, params = {})
   uri = URI("#{api_base}#{path}")
   uri.query = URI.encode_www_form(params) unless params.empty?
 
-  req = Net::HTTP::Get.new(uri)
-  req['Authorization'] = "Bearer #{TOKEN}"
-  req['Content-Type'] = 'application/json'
+  attempt = 0
+  begin
+    attempt += 1
+    req = Net::HTTP::Get.new(uri)
+    req['Authorization'] = "Bearer #{TOKEN}"
+    req['Content-Type'] = 'application/json'
 
-  res = Net::HTTP.start(
-    uri.host, uri.port,
-    use_ssl: uri.scheme == 'https',
-    open_timeout: 15, read_timeout: 30
-  ) { |http| http.request(req) }
+    res = Net::HTTP.start(
+      uri.host, uri.port,
+      use_ssl: uri.scheme == 'https',
+      open_timeout: 15, read_timeout: 30
+    ) { |http| http.request(req) }
 
-  unless res.code.to_i == 200
-    raise "GET #{uri} -> HTTP #{res.code}: #{res.body.to_s[0, 300]}"
+    unless res.code.to_i == 200
+      raise "GET #{uri} -> HTTP #{res.code}: #{res.body.to_s[0, 300]}"
+    end
+
+    JSON.parse(res.body)
+  rescue StandardError => e
+    raise if attempt >= RETRIES
+
+    wait = attempt * 4
+    warn "  #{e.message[0, 120]}（第 #{attempt} 次，#{wait}s 后重试）"
+    sleep wait
+    retry
   end
-
-  JSON.parse(res.body)
 end
 
 def main
