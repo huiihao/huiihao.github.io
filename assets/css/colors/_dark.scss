@@ -15,10 +15,10 @@
     --tb-even-bg: rgb(31 31 34 / 45%);
     --stats-land: rgb(255 255 255 / 12%);
     --stats-hit: var(--link-color);
-    --gi-hue: #84d9b4;
-    --gi-core: 46%;
-    --gi-mid: 18%;
-    --gi-ink: #f7fbff;
+    // 首页卡片右侧那枚玻璃片：强调色、斜向高光、发丝边
+    --gi-acc: #7fd8bc;
+    --gi-sheen: rgb(255 255 255 / 10%);
+    --gi-edge: rgb(255 255 255 / 12%);
     --tl-axis: rgb(255 255 255 / 14%);
     --px-ink: #d7d8dc;
     --glass-border: rgb(255 255 255 / 9%);
