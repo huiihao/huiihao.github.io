@@ -635,11 +635,11 @@ model the whole system, and look for the signal in the noise.
 ## 🌐 Open Source
 
 <p class="osc-intro">
-自建项目之外，我也向上游开源项目提交 PR / Issue —— 共 <b>15</b> 项，其中 <b>6</b> 项已被合并，<b>1</b> 项代码已进主线但 PR 未标记合并，<b>4</b> 项仍在评审中。
+自建项目之外，我也向上游开源项目提交 PR / Issue。下面按状态列了 <b>17</b> 项：<b>8</b> 项已合并，<b>1</b> 项代码已进主线但 PR 未标记合并，<b>4</b> 项仍在评审中。
 </p>
 
 <div class="osc-summary" markdown="0">
-  <span class="osc-pill merged">6 Merged</span>
+  <span class="osc-pill merged">8 Merged</span>
   <span class="osc-pill contrib">1 Contributor</span>
   <span class="osc-pill review">4 Open</span>
   <span class="osc-pill closed">4 Closed</span>
@@ -650,8 +650,38 @@ model the whole system, and look for the signal in the noise.
   <details class="osc-group" open>
     <summary>
       <span class="osc-group-name">✅ Merged · 已合并</span>
-      <span class="osc-count">6</span>
+      <span class="osc-count">8</span>
     </summary>
+
+  <div class="osc-item merged">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/Henglie/Evihcra" target="_blank" rel="noopener">Henglie/Evihcra</a>
+      <span class="osc-stars">★ 771</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#9</span>
+      <span class="osc-pill merged">Merged</span>
+    </div>
+    <a class="osc-title" href="https://github.com/Henglie/Evihcra/pull/9" target="_blank" rel="noopener">fix: write standard 7z directory metadata</a>
+    <div class="osc-note">7z 输出把目录成员写成带尾部 <code>/</code> 的名字，也不写 <code>Attributes</code>。7-Zip 自己容错，但 py7zr 这类依赖属性的读取器会把目录当成空文件，解压时抛 <code>FileExistsError</code>。改为按 7-Zip 惯例写目录名，并补上 <code>EmptyStream</code> / <code>EmptyFile</code> 与目录的 <code>Attributes</code>。</div>
+    <div class="osc-meta">
+      <span><span class="osc-add">+228</span> <span class="osc-del">−8</span> · 6 files</span>
+      <span>2026.12.04 merged</span>
+    </div></div>
+
+  <div class="osc-item merged">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/PC2005-cloud/dsh-pet" target="_blank" rel="noopener">PC2005-cloud/dsh-pet</a>
+      <span class="osc-stars">★ 7.1k</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#449</span>
+      <span class="osc-pill merged">Merged</span>
+    </div>
+    <a class="osc-title" href="https://github.com/PC2005-cloud/dsh-pet/pull/449" target="_blank" rel="noopener">fix(settings): 删除实例后选中同种类剩余宠物</a>
+    <div class="osc-note">同一个角色包里有两只实例时，删掉选中的那只后，代码把选中项设成过滤结果的第一只——拍平后内置宠物 <code>main</code> 通常排在最前，于是种类标签还停在角色包、表单却已经指向内置宠物，改名写错了对象。改成按当前种类挑剩余的第一只。</div>
+    <div class="osc-meta">
+      <span><span class="osc-add">+59</span> <span class="osc-del">−5</span> · 2 files</span>
+      <span>2026.12.03 merged</span>
+    </div></div>
 
   <div class="osc-item merged">
     <div class="osc-head">
