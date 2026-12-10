@@ -635,13 +635,13 @@ model the whole system, and look for the signal in the noise.
 ## 🌐 Open Source
 
 <p class="osc-intro">
-自建项目之外，我也向上游开源项目提交 PR / Issue。下面按状态列了 <b>17</b> 项：<b>8</b> 项已合并，<b>1</b> 项代码已进主线但 PR 未标记合并，<b>4</b> 项仍在评审中。
+自建项目之外，我也向上游开源项目提交 PR / Issue。下面按状态列了 <b>21</b> 项：<b>8</b> 项已合并，<b>1</b> 项代码已进主线但 PR 未标记合并，<b>8</b> 项仍在评审中。
 </p>
 
 <div class="osc-summary" markdown="0">
   <span class="osc-pill merged">8 Merged</span>
   <span class="osc-pill contrib">1 Contributor</span>
-  <span class="osc-pill review">4 Open</span>
+  <span class="osc-pill review">8 Open</span>
   <span class="osc-pill closed">4 Closed</span>
 </div>
 
@@ -804,8 +804,72 @@ model the whole system, and look for the signal in the noise.
   <details class="osc-group">
     <summary>
       <span class="osc-group-name">⏳ Open · 评审中</span>
-      <span class="osc-count">4</span>
+      <span class="osc-count">8</span>
     </summary>
+
+  <div class="osc-item review">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/dreammis/social-auto-upload" target="_blank" rel="noopener">dreammis/social-auto-upload</a>
+      <span class="osc-stars">★ 17.4k</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#320</span>
+      <span class="osc-pill review">Open</span>
+    </div>
+    <a class="osc-title" href="https://github.com/dreammis/social-auto-upload/pull/320" target="_blank" rel="noopener">fix(douyin): restore explicit declaration and positional compatibility</a>
+    <div class="osc-note">抖音这边有两条更早的保证被一次重写回退了：省略 <code>--declaration</code> 时 <code>upload()</code> 会自己填上「内容由AI生成」，可 CLI 帮助写的是「省略即不声明」，而且对非 AI 内容这个值本身就是错的；另外 <code>collection_name</code> 被插到了 <code>publish_strategy</code> 前面，位置参数的含义整体错位，既有回归测试直接挂掉。</div>
+    <div class="osc-meta">
+      <span><span class="osc-add">+49</span> <span class="osc-del">−17</span> · 2 files</span>
+      <span>2026.12.04 opened</span>
+    </div>
+  </div>
+
+  <div class="osc-item review">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/dreammis/social-auto-upload" target="_blank" rel="noopener">dreammis/social-auto-upload</a>
+      <span class="osc-stars">★ 17.4k</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#319</span>
+      <span class="osc-pill review">Open</span>
+    </div>
+    <a class="osc-title" href="https://github.com/dreammis/social-auto-upload/pull/319" target="_blank" rel="noopener">fix(instagram): keep notification handler active during media upload</a>
+    <div class="osc-note">Instagram 那个可选的通知弹窗可能在导航点击之后才渲染，而原来的 locator handler 只在点击前后注册、随后立刻注销。晚到的弹窗于是一直留在文件选择和 Reels 提示上面，方法结束时同时开着两个对话框。改成整个上传流程期间都保持注册。</div>
+    <div class="osc-meta">
+      <span><span class="osc-add">+15</span> <span class="osc-del">−14</span> · 1 file</span>
+      <span>2026.12.04 opened</span>
+    </div>
+  </div>
+
+  <div class="osc-item review">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/dreammis/social-auto-upload" target="_blank" rel="noopener">dreammis/social-auto-upload</a>
+      <span class="osc-stars">★ 17.4k</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#318</span>
+      <span class="osc-pill review">Open</span>
+    </div>
+    <a class="osc-title" href="https://github.com/dreammis/social-auto-upload/pull/318" target="_blank" rel="noopener">fix(xiaohongshu): only declare repost when a source is provided</a>
+    <div class="osc-note">小红书上传总是会弹出内容类型声明、选「来源转载」再留一个空来源——因为 <code>repost_source</code> 从头到尾没被赋值，也没有对应的命令行选项。改成没配转载来源就整个跳过声明，并新增 <code>--repost-source</code> 一路透传到 uploader。</div>
+    <div class="osc-meta">
+      <span><span class="osc-add">+180</span> <span class="osc-del">−7</span> · 7 files</span>
+      <span>2026.12.04 opened</span>
+    </div>
+  </div>
+
+  <div class="osc-item review">
+    <div class="osc-head">
+      <a class="osc-repo" href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener">HKUDS/Vibe-Trading</a>
+      <span class="osc-stars">★ 39.9k</span>
+      <span class="osc-kind">PR</span>
+      <span class="osc-num">#2495</span>
+      <span class="osc-pill review">Open</span>
+    </div>
+    <a class="osc-title" href="https://github.com/HKUDS/Vibe-Trading/pull/2495" target="_blank" rel="noopener">fix(research-lab): read and write job files as UTF-8</a>
+    <div class="osc-note">Research Lab 写 <code>study.json</code>、清单和 trial 的 <code>config.json</code> 用的是 UTF-8，但读写的几处 <code>read_text()</code> / <code>write_text()</code> 漏了 <code>encoding=</code>，实际走系统 locale。中文 Windows 上是 GBK，请求里一带非 ASCII 字符，这个 job 就再也读不回来了。全部显式指定 UTF-8，并补了 GBK 环境下的往返测试。</div>
+    <div class="osc-meta">
+      <span><span class="osc-add">+130</span> <span class="osc-del">−13</span> · 6 files</span>
+      <span>2026.12.03 opened</span>
+    </div>
+  </div>
 
   <div class="osc-item review">
     <div class="osc-head">
