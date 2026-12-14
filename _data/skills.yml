@@ -1,0 +1,387 @@
+# 由 tools/sync-skills.rb 生成，不要手改。
+# 源：~/.claude/skills（或 CLAUDE_SKILLS_DIR），重跑脚本即可更新。
+
+updated: '2026-12-14'
+total: 73
+categories:
+- key: quant
+  label: 量化金融
+  count: 17
+- key: docs
+  label: 文档演示
+  count: 10
+- key: design
+  label: 视觉设计
+  count: 13
+- key: dev
+  label: 开发工程
+  count: 18
+- key: workflow
+  label: 工作流与写作
+  count: 15
+skills:
+- name: grad-fama-french
+  title: grad-fama-french
+  category: quant
+  desc: Apply the Fama-French three-factor model to decompose asset returns into market, size, and value factors. Use this skill when the user needs to explain cross-sectional return differences, evaluate fund performance beyond CAPM alpha, assess small-cap or value tilts in a portfolio, or when they ask 'why do small caps earn more', 'is value premium real', or 'what factors drive returns'.
+  raw: "/assets/skills/grad-fama-french/SKILL.md"
+- name: hithink-finance-data
+  title: hithink-finance-data
+  category: quant
+  desc: 通过 hithink-finance CLI 管理本地 DuckDB 数据的初始化、同步、状态、质量校验、迁移、修复、清理和删除，以及只读 SQL 查询和文件导出。
+  raw: "/assets/skills/hithink-finance-data/SKILL.md"
+- name: hithink-finance-financials
+  title: hithink-finance-financials
+  category: quant
+  desc: 通过 hithink-finance CLI 查询 A 股利润表、资产负债表、现金流量表和财务指标；支持单只或批量查询、年报和季报窗口。
+  raw: "/assets/skills/hithink-finance-financials/SKILL.md"
+- name: hithink-finance-fund
+  title: hithink-finance-fund
+  category: quant
+  desc: 通过 hithink-finance CLI 查询基金档案、公司和经理、持仓、净值、收益、基金财务与资讯、在线回测、指标及 QDII 额度；查询 ETF/LOF 快照和 ETF 历史行情。
+  raw: "/assets/skills/hithink-finance-fund/SKILL.md"
+- name: hithink-finance-futures
+  title: hithink-finance-futures
+  category: quant
+  desc: 通过 hithink-finance CLI 查询期货品种、合约目录与详情、主力/次主力/主连、商品指数、交易时段与日程、持仓、仓单、基差、分时和日 K。
+  raw: "/assets/skills/hithink-finance-futures/SKILL.md"
+- name: hithink-finance-index
+  title: hithink-finance-index
+  category: quant
+  desc: 通过 hithink-finance CLI 查询同花顺指数、概念、行业、地域和特色板块目录、指数成分股、指数实时快照和历史行情。
+  raw: "/assets/skills/hithink-finance-index/SKILL.md"
+- name: hithink-finance-ipo
+  title: hithink-finance-ipo
+  category: quant
+  desc: 通过 hithink-finance CLI 查询 A 股新股申购和上市日历、港股递表与认购日历，以及发行价格、每手股数和入场费等新股资料。
+  raw: "/assets/skills/hithink-finance-ipo/SKILL.md"
+- name: hithink-finance-market
+  title: hithink-finance-market
+  category: quant
+  desc: 通过 hithink-finance CLI 查询 A 股实时价格、行情快照、集合竞价、历史 K 线、交易日历、复权因子和公司行动，导出本地历史行情面板。
+  raw: "/assets/skills/hithink-finance-market/SKILL.md"
+- name: hithink-finance-news
+  title: hithink-finance-news
+  category: quant
+  desc: 通过 hithink-finance CLI 查询资讯详情、快讯、公告解读、热门专题、日期范围异动解读和个股分时新闻。
+  raw: "/assets/skills/hithink-finance-news/SKILL.md"
+- name: hithink-finance-options
+  title: hithink-finance-options
+  category: quant
+  desc: 通过 hithink-finance CLI 查询期权品种、合约目录与详情、交易时段、分时和日 K 行情。
+  raw: "/assets/skills/hithink-finance-options/SKILL.md"
+- name: hithink-finance-research
+  title: hithink-finance-research
+  category: quant
+  desc: 通过 hithink-finance CLI 基于已有本地金融数据做中立研究：核验样本与时间窗口、描述性统计、面板导出和可复现实证数据集；组合本地命令完成多步分析。
+  raw: "/assets/skills/hithink-finance-research/SKILL.md"
+- name: hithink-finance-shared
+  title: hithink-finance-shared
+  category: quant
+  desc: 管理 hithink-finance CLI 的 OAuth/API Key 登录、配置、自检、版本更新、卸载和 Skills 安装/同步/修复；查询 CLI 可用能力及通用输出规则。
+  raw: "/assets/skills/hithink-finance-shared/SKILL.md"
+- name: hithink-finance-special-data
+  title: hithink-finance-special-data
+  category: quant
+  desc: 通过 hithink-finance CLI 查询涨停池、跌停池、炸板池、连板天梯、股票异动及原因、热股与热度排名、龙虎榜和机构营业部记录。
+  raw: "/assets/skills/hithink-finance-special-data/SKILL.md"
+- name: hithink-finance-symbol
+  title: hithink-finance-symbol
+  category: quant
+  desc: 通过 hithink-finance CLI 搜索股票、指数、基金、期货和期权的名称或代码，消歧为 thscode；导出 A 股或指数代码表。
+  raw: "/assets/skills/hithink-finance-symbol/SKILL.md"
+- name: hithink-finance-valuation
+  title: hithink-finance-valuation
+  category: quant
+  desc: 通过 hithink-finance CLI 查询 A 股最新估值快照，包括市盈率、市净率、市销率和市现率。
+  raw: "/assets/skills/hithink-finance-valuation/SKILL.md"
+- name: quantitative-research
+  title: quantitative-research
+  category: quant
+  desc: World-class systematic trading research - backtesting, alpha generation, factor models, statistical arbitrage. Transform hypotheses into edges. Use when "backtest, alpha, factor model, statistical arbitrage, quant research, systematic trading, mean reversion, momentum strategy, regime detection, walk forward, " mentioned.
+  raw: "/assets/skills/quantitative-research/SKILL.md"
+- name: sickn33-antigravity-awesome-skills-quant-analyst
+  title: quant-analyst
+  category: quant
+  desc: Build financial models, backtest trading strategies, and analyze market data. Implements risk metrics, portfolio optimization, and statistical arbitrage. Use PROACTIVELY for quantitative finance, trading algorithms, or risk analysis.
+  raw: "/assets/skills/sickn33-antigravity-awesome-skills-quant-analyst/SKILL.md"
+- name: daymade-claude-code-skills-ppt-creator
+  title: ppt-creator
+  category: docs
+  desc: Create professional slide decks from topics or documents. Generates structured content with data-driven charts, speaker notes, and complete PPTX files. Applies persuasive storytelling principles (Pyramid Principle, assertion-evidence). Supports multiple formats (Marp, PowerPoint). Use for presentations, pitches, slide decks, or keynotes.
+  raw: "/assets/skills/daymade-claude-code-skills-ppt-creator/SKILL.md"
+- name: doc-coauthoring
+  title: doc-coauthoring
+  category: docs
+  desc: Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.
+  raw: "/assets/skills/doc-coauthoring/SKILL.md"
+- name: doc-parser
+  title: doc-parser
+  category: docs
+  desc: This skill enables advanced document parsing using **docling** - IBM's state-of-the-art document understanding library. Parse complex PDFs, Word documents, and images while preserving structure, extracting tables, figures, and handling multi-column layouts.
+  raw: "/assets/skills/doc-parser/SKILL.md"
+- name: docx
+  title: docx
+  category: docs
+  desc: 'Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of ''Word doc'', ''word document'', ''.docx'', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a ''report'', ''memo'', ''letter'', ''template'', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.'
+  raw: "/assets/skills/docx/SKILL.md"
+- name: internal-comms
+  title: internal-comms
+  category: docs
+  desc: A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).
+  raw: "/assets/skills/internal-comms/SKILL.md"
+- name: minimax-ai-skills-slide-making-skill
+  title: slide-making-skill
+  category: docs
+  desc: 'Implement single-slide PowerPoint pages with PptxGenJS. Use when writing or fixing slide JS files: dimensions, positioning, text/image/chart APIs, styling rules, and export expectations for native .pptx output.'
+  raw: "/assets/skills/minimax-ai-skills-slide-making-skill/SKILL.md"
+- name: pdf
+  title: pdf
+  category: docs
+  desc: Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.
+  raw: "/assets/skills/pdf/SKILL.md"
+- name: pptx
+  title: pptx
+  category: docs
+  desc: 'Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates, layouts, speaker notes, or comments. Trigger whenever the user mentions "deck," "slides," "presentation," or references a .pptx filename, regardless of what they plan to do with the content afterward. If a .pptx file needs to be opened, created, or touched, use this skill.'
+  raw: "/assets/skills/pptx/SKILL.md"
+- name: presentation-deck
+  title: presentation-deck
+  category: docs
+  desc: Structure compelling design presentations for stakeholders, reviews, and showcases.
+  raw: "/assets/skills/presentation-deck/SKILL.md"
+- name: xlsx
+  title: xlsx
+  category: docs
+  desc: 'Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like "the xlsx in my downloads") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.'
+  raw: "/assets/skills/xlsx/SKILL.md"
+- name: 3d-modeling
+  title: 3d-modeling
+  category: design
+  desc: Expert 3D modeling specialist with deep knowledge of topology, UV mapping, game-ready and film-ready pipelines, DCC tool workflows (Blender, Maya, ZBrush, 3ds Max, Houdini), retopology, LOD systems, and export pipelines. This skill represents years of production experience distilled into actionable guidance. Use when "3d model, 3d modeling, mesh topology, uv unwrap, uv mapping, retopology, retopo, low poly, high poly, subdivision, subdiv, edge flow, edge loops, polygon modeling, box modeling, hard surface, organic modeling, sculpting, zbrush, blender modeling, maya modeling, 3ds max, LOD, level of detail, game ready mesh, film ready, baking normals, high to low, fbx export, gltf export, texel density, 3d, modeling, topology, uv, game-dev, vfx, blender, maya, zbrush, retopology, lod, hard-surface, organic, sculpting" mentioned.
+  raw: "/assets/skills/3d-modeling/SKILL.md"
+- name: ai-image-generation
+  title: ai-image-generation
+  category: design
+  desc: 'Generate AI images with FLUX, Gemini, Grok, Seedream, Reve and 50+ models via inference.sh CLI. Models: FLUX Dev LoRA, FLUX.2 Klein LoRA, Gemini 3 Pro Image, Grok Imagine, Seedream 4.5, Reve, ImagineArt. Capabilities: text-to-image, image-to-image, inpainting, LoRA, image editing, upscaling, text rendering. Use for: AI art, product mockups, concept art, social media graphics, marketing visuals, illustrations. Triggers: flux, image generation, ai image, text to image, stable diffusion, generate image, ai art, midjourney alternative, dall-e alternative, text2img, t2i, image generator, ai picture, create image with ai, generative ai, ai illustration, grok image, gemini image'
+  raw: "/assets/skills/ai-image-generation/SKILL.md"
+- name: algorithmic-art
+  title: algorithmic-art
+  category: design
+  desc: Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.
+  raw: "/assets/skills/algorithmic-art/SKILL.md"
+- name: brand-guidelines
+  title: brand-guidelines
+  category: design
+  desc: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.
+  raw: "/assets/skills/brand-guidelines/SKILL.md"
+- name: canvas-design
+  title: canvas-design
+  category: design
+  desc: Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.
+  raw: "/assets/skills/canvas-design/SKILL.md"
+- name: character-design-sheet
+  title: character-design-sheet
+  category: design
+  desc: 'Character consistency across AI-generated images with reference sheets and LoRA techniques. Covers turnaround views, expression sheets, color palettes, and style consistency tricks. Use for: character design, game art, illustration, animation, comics, visual novels. Triggers: character design, character sheet, character consistency, character reference, turnaround sheet, expression sheet, character art, consistent character, character concept, reference sheet, character creation, oc design, character bible'
+  raw: "/assets/skills/character-design-sheet/SKILL.md"
+- name: frontend-design
+  title: frontend-design
+  category: design
+  desc: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautifying any web UI). Generates creative, polished code and UI design that avoids generic AI aesthetics.
+  raw: "/assets/skills/frontend-design/SKILL.md"
+- name: minimax-ai-skills-color-font-skill
+  title: color-font-skill
+  category: design
+  desc: 'Choose presentation-ready color palettes and font pairings for PPT/design tasks. Use when users ask for visual theme choices, brand-safe palettes, or font recommendations. Triggers include: 配色, 色板, 字体, color palette, font, PPT配色, 字体搭配.'
+  raw: "/assets/skills/minimax-ai-skills-color-font-skill/SKILL.md"
+- name: prototype
+  title: prototype
+  category: design
+  desc: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+  raw: "/assets/skills/prototype/SKILL.md"
+- name: slack-gif-creator
+  title: slack-gif-creator
+  category: design
+  desc: Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like "make me a GIF of X doing Y for Slack.
+  raw: "/assets/skills/slack-gif-creator/SKILL.md"
+- name: theme-factory
+  title: theme-factory
+  category: design
+  desc: Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.
+  raw: "/assets/skills/theme-factory/SKILL.md"
+- name: ui-design
+  title: ui-design
+  category: design
+  desc: Use this to design a nice UI in single html as inspiration & UI exploration.
+  raw: "/assets/skills/ui-design/SKILL.md"
+- name: web-design-guidelines
+  title: web-design-guidelines
+  category: design
+  desc: Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".
+  raw: "/assets/skills/web-design-guidelines/SKILL.md"
+- name: claude-api
+  title: claude-api
+  category: dev
+  desc: 'Build, debug, and optimize Claude API / Anthropic SDK apps. Apps built with this skill should include prompt caching. Also handles migrating existing Claude API code between Claude model versions (4.5 → 4.6, 4.6 → 4.7, retired-model replacements). TRIGGER when: code imports `anthropic`/`@anthropic-ai/sdk`; user asks for the Claude API, Anthropic SDK, or Managed Agents; user adds/modifies/tunes a Claude feature (caching, thinking, compaction, tool use, batch, files, citations, memory) or model (Opus/Sonnet/Haiku) in a file; questions about prompt caching / cache hit rate in an Anthropic SDK project. SKIP: file imports `openai`/other-provider SDK, filename like `*-openai.py`/`*-generic.py`, provider-neutral code, general programming/ML.'
+  raw: "/assets/skills/claude-api/SKILL.md"
+- name: codebase-design
+  title: codebase-design
+  category: dev
+  desc: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+  raw: "/assets/skills/codebase-design/SKILL.md"
+- name: diagnosing-bugs
+  title: diagnosing-bugs
+  category: dev
+  desc: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+  raw: "/assets/skills/diagnosing-bugs/SKILL.md"
+- name: domain-modeling
+  title: domain-modeling
+  category: dev
+  desc: Build and sharpen a project's domain model. Use when the user wants to pin down domain terminology or a ubiquitous language, record an architectural decision, or when another skill needs to maintain the domain model.
+  raw: "/assets/skills/domain-modeling/SKILL.md"
+- name: git-guardrails-claude-code
+  title: git-guardrails-claude-code
+  category: dev
+  desc: Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.
+  raw: "/assets/skills/git-guardrails-claude-code/SKILL.md"
+- name: improve-codebase-architecture
+  title: improve-codebase-architecture
+  category: dev
+  desc: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+  raw: "/assets/skills/improve-codebase-architecture/SKILL.md"
+- name: karpathy-guidelines
+  title: karpathy-guidelines
+  category: dev
+  desc: Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria.
+  raw: "/assets/skills/karpathy-guidelines/SKILL.md"
+- name: mcp-builder
+  title: mcp-builder
+  category: dev
+  desc: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).
+  raw: "/assets/skills/mcp-builder/SKILL.md"
+- name: migrate-to-shoehorn
+  title: migrate-to-shoehorn
+  category: dev
+  desc: Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.
+  raw: "/assets/skills/migrate-to-shoehorn/SKILL.md"
+- name: scaffold-exercises
+  title: scaffold-exercises
+  category: dev
+  desc: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.
+  raw: "/assets/skills/scaffold-exercises/SKILL.md"
+- name: scrapy-web-scraping
+  title: scrapy-web-scraping
+  category: dev
+  desc: Expert guidance for building web scrapers and crawlers using the Scrapy Python framework with best practices for spider development, data extraction, and pipeline management.
+  raw: "/assets/skills/scrapy-web-scraping/SKILL.md"
+- name: setup-pre-commit
+  title: setup-pre-commit
+  category: dev
+  desc: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.
+  raw: "/assets/skills/setup-pre-commit/SKILL.md"
+- name: tdd
+  title: tdd
+  category: dev
+  desc: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+  raw: "/assets/skills/tdd/SKILL.md"
+- name: tech-leads-club-agent-skills-mermaid-studio
+  title: mermaid-studio
+  category: dev
+  desc: Expert Mermaid diagram creation, validation, and rendering with dual-engine output (SVG/PNG/ASCII). Supports all 20+ diagram types including C4 architecture, AWS architecture-beta with service icons, flowcharts, sequence, ERD, state, class, mindmap, timeline, git graph, sankey, and more. Features code-to-diagram analysis, batch rendering, 15+ themes, and syntax validation. Use when users ask to create diagrams, visualize architecture, render mermaid files, generate ASCII diagrams, document system flows, model databases, draw AWS infrastructure, analyze code structure, or anything involving "mermaid", "diagram", "flowchart", "architecture diagram", "sequence diagram", "ERD", "C4", "ASCII diagram". Do NOT use for non-Mermaid image generation, data plotting with chart libraries, or general documentation writing.
+  raw: "/assets/skills/tech-leads-club-agent-skills-mermaid-studio/SKILL.md"
+- name: web-artifacts-builder
+  title: web-artifacts-builder
+  category: dev
+  desc: Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.
+  raw: "/assets/skills/web-artifacts-builder/SKILL.md"
+- name: web-reader
+  title: web-reader
+  category: dev
+  desc: Implement web page content extraction capabilities using the z-ai-web-dev-sdk. Use this skill when the user needs to scrape web pages, extract article content, retrieve page metadata, or build applications that process web content. Supports automatic content extraction with title, HTML, and publication time retrieval.
+  raw: "/assets/skills/web-reader/SKILL.md"
+- name: web-scraping
+  title: web-scraping
+  category: dev
+  desc: Expert in web scraping and data extraction with Python tools
+  raw: "/assets/skills/web-scraping/SKILL.md"
+- name: webapp-testing
+  title: webapp-testing
+  category: dev
+  desc: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.
+  raw: "/assets/skills/webapp-testing/SKILL.md"
+- name: ask-matt
+  title: ask-matt
+  category: workflow
+  desc: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
+  raw: "/assets/skills/ask-matt/SKILL.md"
+- name: find-skills
+  title: find-skills
+  category: workflow
+  desc: Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.
+  raw: "/assets/skills/find-skills/SKILL.md"
+- name: grill-me
+  title: grill-me
+  category: workflow
+  desc: A relentless interview to sharpen a plan or design.
+  raw: "/assets/skills/grill-me/SKILL.md"
+- name: grill-with-docs
+  title: grill-with-docs
+  category: workflow
+  desc: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
+  raw: "/assets/skills/grill-with-docs/SKILL.md"
+- name: grilling
+  title: grilling
+  category: workflow
+  desc: Interview the user relentlessly about a plan or design. Use when the user wants to stress-test a plan before building, or uses any 'grill' trigger phrases.
+  raw: "/assets/skills/grilling/SKILL.md"
+- name: handoff
+  title: handoff
+  category: workflow
+  desc: Compact the current conversation into a handoff document for another agent to pick up.
+  raw: "/assets/skills/handoff/SKILL.md"
+- name: setup-matt-pocock-skills
+  title: setup-matt-pocock-skills
+  category: workflow
+  desc: Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.
+  raw: "/assets/skills/setup-matt-pocock-skills/SKILL.md"
+- name: skill-creator
+  title: skill-creator
+  category: workflow
+  desc: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.
+  raw: "/assets/skills/skill-creator/SKILL.md"
+- name: stop-slop
+  title: stop-slop
+  category: workflow
+  desc: Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells.
+  raw: "/assets/skills/stop-slop/SKILL.md"
+- name: teach
+  title: teach
+  category: workflow
+  desc: Teach the user a new skill or concept, within this workspace.
+  raw: "/assets/skills/teach/SKILL.md"
+- name: template-skill
+  title: template-skill
+  category: workflow
+  desc: Replace with description of the skill and when Claude should use it.
+  raw: "/assets/skills/template-skill/SKILL.md"
+- name: to-issues
+  title: to-issues
+  category: workflow
+  desc: Break a plan, spec, or PRD into independently-grabbable issues on the project issue tracker using tracer-bullet vertical slices.
+  raw: "/assets/skills/to-issues/SKILL.md"
+- name: to-prd
+  title: to-prd
+  category: workflow
+  desc: Turn the current conversation into a PRD and publish it to the project issue tracker — no interview, just synthesis of what you've already discussed.
+  raw: "/assets/skills/to-prd/SKILL.md"
+- name: triage
+  title: triage
+  category: workflow
+  desc: Move issues and external PRs through a state machine of triage roles — categorise, verify, grill if needed, and write agent-ready briefs.
+  raw: "/assets/skills/triage/SKILL.md"
+- name: writing-great-skills
+  title: writing-great-skills
+  category: workflow
+  desc: Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable.
+  raw: "/assets/skills/writing-great-skills/SKILL.md"

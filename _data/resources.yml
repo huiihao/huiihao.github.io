@@ -12,6 +12,7 @@
 
 - category: 索引与目录
   slug: index
+  icon: fas fa-list-ul
   note: 能直接检索的清单，以及它们的上游。
   items:
     - name: Awesome Quant 本地索引
@@ -30,6 +31,7 @@
 
 - category: 工具与小应用
   slug: tools
+  icon: fas fa-wrench
   note: 自己写的，多数可以直接点开用。
   items:
     - name: QRSync
@@ -62,6 +64,7 @@
 
 - category: 知识库与笔记
   slug: knowledge
+  icon: fas fa-book-open
   note: 长期积累的东西都在仓库里，直接翻。
   items:
     - name: research
@@ -83,6 +86,7 @@
 
 - category: 量化与科研资源
   slug: quant
+  icon: fas fa-chart-line
   note: 外部链接，都是还在维护的入口。
   items:
     - name: AKShare
@@ -128,6 +132,7 @@
 
 - category: 学习与其他
   slug: misc
+  icon: fas fa-graduation-cap
   note: 教程、小技巧、随手记。
   items:
     - name: Claude Code 新手入门指南
