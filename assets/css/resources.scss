@@ -1,0 +1,326 @@
+/* ── /resources/ 资源导航页 ──
+   结构见 _tabs/resources.md，数据在 _data/resources.yml，交互在
+   assets/js/resources.js。观感跟着站点的毛玻璃走：卡片透明度、边框、
+   模糊半径都和 #site-stats 那一套对齐，免得又是另一种白。
+
+   颜色只用现有变量：--glass-bg / --glass-strong-bg / --chrome-border /
+   --text-color / --text-muted-color / --link-color。 */
+
+$rh-glass: blur(12px) saturate(150%);
+
+#resource-hub {
+  .rh-intro {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--text-muted-color);
+
+    code {
+      font-size: 0.85em;
+      padding: 0.05rem 0.3rem;
+      border-radius: 0.25rem;
+      background-color: var(--glass-bg);
+      color: var(--text-color);
+    }
+  }
+
+  .rh-meta {
+    margin: -0.2rem 0 1.1rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
+    color: var(--text-muted-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── 搜索 + 分组 chip ── */
+  .rh-toolbar {
+    position: sticky;
+    top: 4rem; /* 让开 3.5rem 的固定页眉 */
+    z-index: 3;
+    padding: 0.7rem;
+    margin-bottom: 0.4rem;
+    border-radius: 0.8rem;
+    border: 1px solid var(--chrome-border);
+    background-color: var(--glass-strong-bg);
+    -webkit-backdrop-filter: $rh-glass;
+    backdrop-filter: $rh-glass;
+  }
+
+  .rh-search {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--chrome-border);
+    background-color: var(--glass-bg);
+    cursor: text;
+
+    i {
+      font-size: 0.82rem;
+      color: var(--text-muted-color);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--text-color);
+      font-size: 0.9rem;
+      outline: none;
+
+      &::placeholder {
+        color: var(--text-muted-color);
+      }
+
+      &::-webkit-search-cancel-button {
+        cursor: pointer;
+        filter: grayscale(1);
+        opacity: 0.6;
+      }
+    }
+
+    &:focus-within {
+      border-color: var(--link-color);
+    }
+  }
+
+  .rh-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+  }
+
+  .rh-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 1rem;
+    border: 1px solid var(--chrome-border);
+    background-color: transparent;
+    color: var(--text-muted-color);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+    .rh-n {
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.7;
+    }
+
+    &:hover {
+      color: var(--text-color);
+      border-color: var(--link-color);
+    }
+
+    &.is-active {
+      color: var(--main-bg);
+      background-color: var(--text-color);
+      border-color: var(--text-color);
+
+      .rh-n {
+        opacity: 0.6;
+      }
+    }
+  }
+
+  /* ── 分组 ── */
+  .rh-group {
+    margin-top: 1.9rem;
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  .rh-group-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0 0 0.2rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-color);
+    /* 主题给 h2 挂了伪元素和边框，这里全部撤掉 */
+    border: 0;
+    padding: 0;
+
+    &::before,
+    &::after {
+      content: none;
+      display: none;
+    }
+  }
+
+  .rh-count {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--text-muted-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rh-group-note {
+    margin: 0 0 0.7rem;
+    font-size: 0.8rem;
+    color: var(--text-muted-color);
+  }
+
+  /* ── 条目 ── */
+  .rh-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .rh-item {
+    padding: 0.8rem 0.95rem;
+    border-radius: 0.7rem;
+    border: 1px solid var(--chrome-border);
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: $rh-glass;
+    backdrop-filter: $rh-glass;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--link-color) 55%, transparent);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  .rh-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .rh-name {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--link-color);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .rh-badge {
+    padding: 0.05rem 0.4rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--chrome-border);
+    font-size: 0.68rem;
+    line-height: 1.5;
+    color: var(--text-muted-color);
+    background-color: var(--glass-bg);
+  }
+
+  .rh-desc {
+    margin: 0.35rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--text-muted-color);
+  }
+
+  .rh-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.74rem;
+    color: var(--text-muted-color);
+  }
+
+  .rh-host {
+    font-family: var(--code-font, ui-monospace, SFMono-Regular, Menlo, monospace);
+    opacity: 0.85;
+  }
+
+  .rh-tag {
+    opacity: 0.7;
+  }
+
+  .rh-empty {
+    margin: 1.6rem 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted-color);
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  /* ── 底部说明 ── */
+  .rh-help {
+    margin-top: 2rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.7rem;
+    border: 1px solid var(--chrome-border);
+    background-color: var(--glass-bg);
+    font-size: 0.84rem;
+    color: var(--text-muted-color);
+
+    summary {
+      cursor: pointer;
+      color: var(--text-color);
+      font-size: 0.86rem;
+    }
+
+    p {
+      margin: 0.6rem 0 0;
+      line-height: 1.7;
+    }
+
+    code {
+      font-size: 0.85em;
+      padding: 0.05rem 0.28rem;
+      border-radius: 0.25rem;
+      background-color: var(--glass-strong-bg);
+      color: var(--text-color);
+    }
+  }
+}
+
+@media all and (max-width: 575.98px) {
+  #resource-hub {
+    .rh-toolbar {
+      position: static; /* 窄屏页眉会占掉不少高度，粘着反而挡内容 */
+      padding: 0.6rem;
+    }
+
+    .rh-item {
+      padding: 0.7rem 0.8rem;
+    }
+
+    .rh-desc {
+      font-size: 0.84rem;
+    }
+  }
+}
+
+/* 不支持 backdrop-filter 时退回卡片底色 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #resource-hub {
+    .rh-toolbar,
+    .rh-item,
+    .rh-help {
+      background-color: var(--card-bg);
+    }
+  }
+}

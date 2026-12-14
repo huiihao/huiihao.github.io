@@ -1,0 +1,140 @@
+# /resources/ 资源导航页的数据源（由 _tabs/resources.md 读取）
+#
+# 加一条：找到对应分组的 items，追加三项即可
+#   name  名称（必填）
+#   url   链接（必填，外部链接会自动显示域名）
+#   desc  一句话说明（必填，说清楚「是什么、能干什么」）
+#   tags  可选，字符串数组
+#   badge 可选，右上角小徽章，比如 站点 / 仓库 / 论文
+#
+# 加一个分组：在文件末尾追加一个 {category, slug, note, items} 块，
+# slug 只用于前端筛选，保持英文小写即可。
+
+- category: 索引与目录
+  slug: index
+  note: 能直接检索的清单，以及它们的上游。
+  items:
+    - name: Awesome Quant 本地索引
+      url: https://huiihao.github.io/awesome-quant-index/
+      desc: 754 个量化开源项目的可搜索索引：按分区、语言、标签筛选，并显示每一条在上游 README 里的真实最后改动日期。
+      tags: [quant, index]
+      badge: 站点
+    - name: awesome-quant（上游清单）
+      url: https://github.com/wilsonfreitas/awesome-quant
+      desc: 上面那份索引的数据来源，量化领域覆盖最全的 awesome 列表。
+      tags: [quant, upstream]
+    - name: awesome-quant-index（源码）
+      url: https://github.com/huiihao/awesome-quant-index
+      desc: 本地索引的源码与每周自动刷新流程，README 里写了数据口径和局限。
+      tags: [source]
+
+- category: 工具与小应用
+  slug: tools
+  note: 自己写的，多数可以直接点开用。
+  items:
+    - name: QRSync
+      url: https://huiihao.github.io/QRSync/
+      desc: 孤岛环境的纯浏览器离线文件传输：把文件切成二维码序列扫过去，不装软件、不连网、不经服务器。
+      tags: [offline, 二维码]
+      badge: 站点
+    - name: EchoWave-Music
+      url: https://huiihao.github.io/EchoWave-Music/
+      desc: 多源聚合的在线音乐搜索与播放，带代理后端。
+      tags: [music]
+      badge: 站点
+    - name: 硬件创业资源地图
+      url: https://huiihao.github.io/founder-resource-map/
+      desc: 给技术背景创业者的路线图：公开课、融资、找代工厂、小批量试产与科技成果转化。
+      tags: [创业, 硬件]
+      badge: 站点
+    - name: ClaudeTex
+      url: https://github.com/huiihao/ClaudeTex
+      desc: 给 Claude Code 用的 LaTeX 排版：终端里渲染 Unicode 公式，浏览器里走 KaTeX。
+      tags: [claude-code, latex]
+    - name: Airgap Translator
+      url: https://github.com/huiihao/airgap-translator
+      desc: 可移植的中英离线翻译包，给完全隔离的 Windows x64 机器用（MTranServer + Firefox NMT 模型）。
+      tags: [offline, translation]
+    - name: Agent Street
+      url: https://github.com/huiihao/agent-street
+      desc: 像素风小城镇的多智能体模拟：生成式智能体加上股市。
+      tags: [agents, simulation]
+
+- category: 知识库与笔记
+  slug: knowledge
+  note: 长期积累的东西都在仓库里，直接翻。
+  items:
+    - name: research
+      url: https://github.com/huiihao/research
+      desc: 科研项目档案：每个项目一个顶层目录，统一布局，附状态与复现说明。
+      tags: [research]
+    - name: Logseq_research
+      url: https://github.com/huiihao/Logseq_research
+      desc: 博士期间的 Logseq 研究笔记库。
+      tags: [notes, research]
+    - name: Logseq_notebook
+      url: https://github.com/huiihao/Logseq_notebook
+      desc: 日常 Logseq 笔记库，仓库内容即图库。
+      tags: [notes, logseq]
+    - name: Curriculum Vitae
+      url: https://github.com/huiihao/Curriculum_Vitae
+      desc: 简历存档，目标是 AI for Science 方向。
+      tags: [cv]
+
+- category: 量化与科研资源
+  slug: quant
+  note: 外部链接，都是还在维护的入口。
+  items:
+    - name: AKShare
+      url: https://akshare.akfamily.xyz/
+      desc: 开源财经数据接口库，A 股、期货、宏观数据一站取数，中文文档完整。
+      tags: [数据, 中文]
+    - name: Tushare
+      url: https://tushare.pro/
+      desc: 中文金融数据 API，积分制，长于 A 股行情与基础面。
+      tags: [数据, 中文]
+    - name: Qlib
+      url: https://github.com/microsoft/qlib
+      desc: 微软的量化投资平台，数据处理、模型训练、回测走同一套流程。
+      tags: [research, ML]
+    - name: OpenBB
+      url: https://github.com/OpenBB-finance/OpenBB
+      desc: 开源投研终端，把行情、基本面、宏观数据的入口统一起来。
+      tags: [terminal]
+    - name: NautilusTrader
+      url: https://github.com/nautechsystems/nautilus_trader
+      desc: Rust 内核的事件驱动交易框架，回测与实盘共用同一套策略代码。
+      tags: [trading]
+    - name: QuantStats
+      url: https://github.com/ranaroussi/quantstats
+      desc: 一条命令生成策略绩效报告：夏普、回撤、月度热力图。
+      tags: [回测, 报告]
+    - name: MlFinLab
+      url: https://github.com/hudson-and-thames/mlfinlab
+      desc: 《Advances in Financial Machine Learning》里的方法实现：分数差分、元标注、三重障碍法。
+      tags: [ML]
+    - name: QuantConnect Docs
+      url: https://www.quantconnect.com/docs/
+      desc: LEAN 引擎文档，配一个能直接跑回测的云端环境。
+      tags: [docs]
+    - name: Machine Learning for Trading
+      url: https://github.com/stefan-jansen/machine-learning-for-trading
+      desc: 同名书的配套代码，第二版覆盖到深度学习与强化学习。
+      tags: [书]
+    - name: ML4Trading 官网
+      url: https://www.ml4trading.io/
+      desc: 上面那本书的官网，配套数据集与更新。
+      tags: [书]
+
+- category: 学习与其他
+  slug: misc
+  note: 教程、小技巧、随手记。
+  items:
+    - name: Claude Code 新手入门指南
+      url: https://github.com/huiihao/claude-code-beginner-guide
+      desc: 面向大学生的 Claude Code CLI 零基础教程，Markdown + HTML 两种读法。
+      tags: [教程]
+    - name: EquationInMSWord2Latex
+      url: https://github.com/huiihao/EquationInMSWord2Latex
+      desc: 把 Word 里的公式转成 LaTeX 的操作笔记，靠 MathType 走一遍。
+      tags: [技巧, latex]
