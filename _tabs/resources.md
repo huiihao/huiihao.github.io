@@ -23,9 +23,8 @@ toc: false
     <div class="rh-hero-main">
       <p class="rh-eyebrow">Resource Hub</p>
       <p class="rh-lead">
-        索引、工具、笔记库，以及本机 Claude 里装好的 Skills。链接来自
-        <code>_data/resources.yml</code>，Skills 用 <code>tools/sync-skills.rb</code>
-        从 <code>~/.claude/skills</code> 同步。
+        索引、工具、笔记库，以及本机 Claude 里装好的 Skills。链接在
+        <code>_data/resources.yml</code>，Skills 用 <code>tools/sync-skills.rb</code> 同步。
       </p>
     </div>
     <div class="rh-stats">
